@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>xmegmed — by YuMD | Global HealthTech & Real-Time Messenger</title>
+  <title>xmegmed v2.0 — by YuMD | Real-Time Tibbiy Messenjer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -14,79 +14,50 @@
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
-
-  <!-- 1. UNIVERSAL LOGIN EKRANI -->
+  <!-- LOGIN -->
   <div id="loginScreen" class="app-height flex flex-col items-center justify-center p-6 bg-gradient-to-br from-slate-950 via-indigo-950/40 to-slate-950">
-    <div class="w-full max-w-md bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
-      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
-        </svg>
-      </div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-3">
-        <span>YuMD HealthTech Ecosystem</span>
-      </div>
+    <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl text-center">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-bold text-3xl text-white">+</div>
+      <div id="directDocBanner" class="hidden mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium"></div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-3">YuMD HealthTech v2.0</div>
       <h1 class="text-3xl font-bold tracking-tight mb-2">xmegmed</h1>
-      <p id="loginSubtitle" class="text-slate-400 text-sm mb-7">Klinika, shifokorlar, dorixonalar va bemorlarni bog‘lovchi real-time tibbiy messenjer.</p>
-      
-      <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-semibold py-3.5 px-6 rounded-2xl transition shadow-lg cursor-pointer">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
-          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
-          <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
-          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
-        </svg>
+      <p class="text-slate-400 text-sm mb-7">Klinika, shifokorlar, dorixonalar va bemorlarni bog‘lovchi real-time messenjer.</p>
+      <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-100 text-slate-900 font-semibold py-3.5 px-6 rounded-2xl transition shadow-lg cursor-pointer">
         <span>Google (Gmail) orqali kirish</span>
       </button>
-
-      <p class="mt-6 text-[11px] text-slate-500">Powered by <span class="text-slate-300 font-medium">YuMD</span> • iOS, Android & Desktop</p>
+      <p class="mt-6 text-[11px] text-slate-500">Powered by <span class="text-slate-300 font-medium">YuMD</span> • Real-Time Firebase</p>
     </div>
   </div>
 
-  <!-- 2. ASOSIY PLATFORM EKRANI -->
+  <!-- CHAT APP -->
   <div id="chatApp" class="hidden app-height flex overflow-hidden bg-slate-950">
-    
     <!-- CHAP PANEL -->
     <aside id="sidebar" class="w-full md:w-80 lg:w-96 flex flex-col border-r border-slate-800/80 bg-slate-900/60 backdrop-blur-md">
-      
       <div class="px-4 pt-4 pb-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center shadow-md">
-            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
-            </svg>
-          </div>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white">+</div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-bold text-lg tracking-tight leading-none">xmegmed</span>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">YuMD</span>
+              <span class="font-bold text-lg leading-none">xmegmed</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">v2.0</span>
             </div>
             <p class="text-[11px] text-slate-400">Klinika • Dorixona • Chat</p>
           </div>
         </div>
-
-        <button id="logoutBtn" title="Chiqish" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-          </svg>
-        </button>
+        <button id="logoutBtn" class="px-2.5 py-1.5 text-xs text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-xl transition cursor-pointer">Chiqish</button>
       </div>
 
-      <!-- Mening profilim va Rol tanlash -->
       <div class="mx-3 mb-2 p-3 rounded-2xl bg-slate-800/50 border border-slate-800 space-y-2.5">
         <div class="flex items-center gap-3">
-          <div class="relative">
-            <img id="myAvatar" src="" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-500/50">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900 absolute bottom-0 right-0"></span>
-          </div>
+          <img id="myAvatar" src="" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-500/50">
           <div class="min-w-0 flex-1">
             <h2 id="myName" class="font-semibold text-xs truncate"></h2>
             <p id="myEmail" class="text-[11px] text-slate-400 truncate"></p>
           </div>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-700/50">
-          <span class="text-[11px] text-slate-400">Mening maqomim:</span>
-          <select id="roleSelect" class="bg-slate-900 text-xs text-indigo-300 font-medium px-2.5 py-1 rounded-lg border border-slate-700 focus:outline-none">
+          <span class="text-[11px] text-slate-400">Maqomim:</span>
+          <select id="roleSelect" class="bg-slate-900 text-xs text-indigo-300 font-medium px-2.5 py-1 rounded-lg border border-slate-700">
             <option value="patient">Bemor (Patient)</option>
             <option value="doctor">Shifokor (Doctor)</option>
             <option value="pharmacy">Dorixona (Pharmacy)</option>
@@ -94,96 +65,65 @@
         </div>
       </div>
 
-      <!-- Filtr tugmalari -->
       <div class="px-3 pb-2 flex gap-1.5 text-xs">
-        <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium transition">Barchasi</button>
-        <button onclick="setFilter('doctor')" id="tab-doctor" class="flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition">Shifokorlar</button>
-        <button onclick="setFilter('pharmacy')" id="tab-pharmacy" class="flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition">Dorixonalar</button>
+        <button onclick="setFilter('all')" id="tab-all" class="flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium">Barchasi</button>
+        <button onclick="setFilter('doctor')" id="tab-doctor" class="flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300">Shifokorlar</button>
+        <button onclick="setFilter('pharmacy')" id="tab-pharmacy" class="flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300">Dorixonalar</button>
       </div>
 
-      <!-- Qidiruv -->
       <div class="px-3 pb-3">
-        <div class="relative">
-          <input id="searchInput" type="text" placeholder="Ism, shifokor yoki dorixona qidirish..." 
-            class="w-full bg-slate-800/80 text-sm text-slate-100 placeholder-slate-400 pl-9 pr-4 py-2 rounded-xl border border-slate-700/50 focus:outline-none focus:border-indigo-500 transition">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
+        <input id="searchInput" type="text" placeholder="Ism, shifokor yoki dorixona..."
+          class="w-full bg-slate-800/80 text-sm text-slate-100 placeholder-slate-400 px-3.5 py-2 rounded-xl border border-slate-700/50 focus:outline-none focus:border-indigo-500">
       </div>
-
-      <!-- Kontaktlar ro'yxati -->
       <div id="userList" class="flex-1 overflow-y-auto no-scrollbar px-2 space-y-1 pb-4"></div>
     </aside>
 
-    <!-- O'NG PANEL (SUHBAT OYNASI) -->
+    <!-- O'NG PANEL -->
     <main id="chatWindow" class="hidden md:flex flex-1 flex-col bg-slate-950 relative">
-      
       <header class="h-16 px-4 border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button id="backBtn" class="md:hidden p-2 -ml-2 text-slate-300 hover:bg-slate-800 rounded-xl">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-            </svg>
-          </button>
+          <button id="backBtn" class="md:hidden p-2 -ml-2 text-slate-300 hover:bg-slate-800 rounded-xl">←</button>
           <img id="activeChatAvatar" src="" class="w-10 h-10 rounded-full object-cover bg-indigo-600" alt="">
           <div class="min-w-0">
             <h3 id="activeChatName" class="font-semibold text-sm truncate">Suhbatni tanlang</h3>
             <p id="activeChatSub" class="text-xs text-emerald-400 truncate">xmegmed • Real-time</p>
           </div>
         </div>
-
-        <button id="openRxModalBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition cursor-pointer">
-          <span>+ E-Retsept</span>
-        </button>
+        <button id="openRxModalBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold cursor-pointer">+ E-Retsept</button>
       </header>
 
       <div id="emptyState" class="flex-1 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-4">
-          <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
-          </svg>
-        </div>
         <h4 class="text-slate-200 font-semibold mb-1">xmegmed tibbiy ekotizimi</h4>
-        <p class="text-sm text-slate-400 max-w-xs">Chap tomondan shifokor, dorixona yoki bemorni tanlab real-vaqt rejimida muloqotni boshlang.</p>
+        <p class="text-sm text-slate-400 max-w-xs">Chap tomondan shifokor, dorixona yoki bemorni tanlang.</p>
       </div>
 
       <div id="messagesContainer" class="hidden flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"></div>
 
-      <form id="messageForm" class="hidden p-3 border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md flex items-center gap-2">
-        <input id="messageInput" type="text" autocomplete="off" placeholder="Xabar yoki savolingizni yozing..." 
-          class="flex-1 bg-slate-800 text-sm text-slate-100 placeholder-slate-400 px-4 py-3 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-indigo-500 transition">
-        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-95 text-white p-3 rounded-2xl transition shadow-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-          </svg>
-        </button>
+      <!-- Tezkor javob tugmalari -->
+      <div id="quickReplies" class="hidden px-3 pt-2 flex gap-2 overflow-x-auto no-scrollbar border-t border-slate-800/50 bg-slate-900/40">
+        <button onclick="sendQuick('Assalomu alaykum! Navbatim bo‘yicha savolim bor edi.')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">👋 Salom, savolim bor</button>
+        <button onclick="sendQuick('Tahlil natijalarim qachon tayyor bo‘ladi?')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">🔬 Tahlil natijasi</button>
+        <button onclick="sendQuick('Rahmat, tushunarli!')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">✅ Rahmat</button>
+      </div>
+
+      <form id="messageForm" class="hidden p-3 bg-slate-900/60 backdrop-blur-md flex items-center gap-2">
+        <input id="messageInput" type="text" autocomplete="off" placeholder="Xabar yozing..."
+          class="flex-1 bg-slate-800 text-sm text-slate-100 placeholder-slate-400 px-4 py-3 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-indigo-500">
+        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-emerald-500 text-white px-5 py-3 rounded-2xl font-semibold text-sm cursor-pointer">Yuborish</button>
       </form>
     </main>
   </div>
 
-  <!-- ELEKTRON RETSEPT MODALI -->
+  <!-- E-RX MODAL -->
   <div id="rxModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
         <h3 class="font-bold text-lg text-emerald-400">Elektron Retsept (E-Rx)</h3>
-        <button id="closeRxModalBtn" class="text-slate-400 hover:text-white">✕</button>
+        <button id="closeRxModalBtn" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Dori vositalari ro‘yxati</label>
-          <textarea id="rxDrugsInput" rows="3" placeholder="Masalan: 1. Amoksiklav 625mg — 1 tab. 2 mahal" 
-            class="w-full bg-slate-800 text-sm text-slate-100 p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Shifokor tavsiyasi</label>
-          <input id="rxNoteInput" type="text" placeholder="Ovqatdan keyin ichilsin, 7 kun davomida" 
-            class="w-full bg-slate-800 text-sm text-slate-100 px-3 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
-        </div>
-        <button id="sendRxBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition cursor-pointer">
-          Bemorga retseptni yuborish
-        </button>
-      </div>
+      <textarea id="rxDrugsInput" rows="3" placeholder="1. Amoksiklav 625mg — 1 tab x 2 mahal (5 kun)" class="w-full bg-slate-800 text-sm text-slate-100 p-3 rounded-xl border border-slate-700"></textarea>
+      <input id="rxNoteInput" type="text" placeholder="Shifokor tavsiyasi..." class="w-full bg-slate-800 text-sm text-slate-100 px-3 py-2.5 rounded-xl border border-slate-700">
+      <button id="sendRxBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl cursor-pointer">Bemorga retseptni yuborish</button>
     </div>
   </div>
 
@@ -207,23 +147,21 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // URL dan shifokor nomini o'qish (?doc=Dr.%20Aziz%20Karimov&spec=Terapevt)
-    const urlParams = new URLSearchParams(window.location.search);
-    let targetDocName = urlParams.get('doc');
-    let targetDocSpec = urlParams.get('spec');
-    let autoOpenedDoc = false;
+    const params = new URLSearchParams(window.location.search);
+    const targetDoctorParam = params.get('doctor') || params.get('doc');
+    const targetPatientParam = params.get('patient');
+    const targetDateParam = params.get('date');
+    const targetTimeParam = params.get('time');
+    let autoOpened = false;
 
-    if (targetDocName) {
-      document.getElementById('loginSubtitle').innerHTML = 
-        `<span class="text-emerald-400 font-semibold">${targetDocName}</span> ${targetDocSpec ? `(${targetDocSpec})` : ''} bilan bog‘lanish uchun Google orqali kiring.`;
+    if (targetDoctorParam) {
+      const banner = document.getElementById('directDocBanner');
+      banner.textContent = `Siz "${targetDoctorParam}" bilan suhbat boshlayapsiz`;
+      banner.classList.remove('hidden');
     }
 
-    let currentUser = null;
-    let currentRole = 'patient';
-    let activeChatId = null;
-    let currentFilter = 'all';
-    let unsubscribeMessages = null;
-    let allUsers = [];
+    let currentUser = null, currentRole = 'patient', activeChatId = null, currentFilter = 'all';
+    let unsubscribeMessages = null, allUsers = [], clinicDoctors = [];
 
     const loginScreen = document.getElementById('loginScreen');
     const chatApp = document.getElementById('chatApp');
@@ -232,6 +170,7 @@
     const emptyState = document.getElementById('emptyState');
     const messagesContainer = document.getElementById('messagesContainer');
     const messageForm = document.getElementById('messageForm');
+    const quickReplies = document.getElementById('quickReplies');
     const messageInput = document.getElementById('messageInput');
     const userList = document.getElementById('userList');
     const searchInput = document.getElementById('searchInput');
@@ -240,7 +179,6 @@
 
     document.getElementById('googleLoginBtn').onclick = () => signInWithPopup(auth, provider);
     document.getElementById('logoutBtn').onclick = () => signOut(auth);
-
     document.getElementById('backBtn').onclick = () => {
       sidebar.classList.remove('hidden');
       chatWindow.classList.add('hidden');
@@ -249,20 +187,14 @@
 
     roleSelect.addEventListener('change', async (e) => {
       currentRole = e.target.value;
-      if (currentUser) {
-        await setDoc(doc(db, "users", currentUser.uid), { role: currentRole }, { merge: true });
-        updateRoleUI();
-      }
+      if (currentUser) await setDoc(doc(db, "users", currentUser.uid), { role: currentRole }, { merge: true });
+      updateRoleUI();
     });
 
     function updateRoleUI() {
-      if (currentRole === 'doctor' && activeChatId && activeChatId !== 'global_chat') {
-        openRxModalBtn.classList.remove('hidden');
-        openRxModalBtn.classList.add('flex');
-      } else {
-        openRxModalBtn.classList.add('hidden');
-        openRxModalBtn.classList.remove('flex');
-      }
+      const show = currentRole === 'doctor' && activeChatId && activeChatId !== 'global_chat';
+      openRxModalBtn.classList.toggle('hidden', !show);
+      openRxModalBtn.classList.toggle('flex', show);
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -270,29 +202,20 @@
         currentUser = user;
         loginScreen.classList.add('hidden');
         chatApp.classList.remove('hidden');
-
         document.getElementById('myAvatar').src = user.photoURL;
         document.getElementById('myName').textContent = user.displayName;
         document.getElementById('myEmail').textContent = user.email;
-
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
         if (snap.exists() && snap.data().role) {
           currentRole = snap.data().role;
           roleSelect.value = currentRole;
         }
-
         await setDoc(userRef, {
-          uid: user.uid,
-          name: user.displayName,
-          email: user.email,
-          photo: user.photoURL,
-          role: currentRole,
-          online: true,
-          lastSeen: serverTimestamp()
+          uid: user.uid, name: user.displayName, email: user.email,
+          photo: user.photoURL, role: currentRole, online: true, lastSeen: serverTimestamp()
         }, { merge: true });
-
-        loadUsers();
+        loadAllContacts();
       } else {
         currentUser = null;
         loginScreen.classList.remove('hidden');
@@ -300,107 +223,75 @@
       }
     });
 
-    function loadUsers() {
-      onSnapshot(collection(db, "users"), (snapshot) => {
-        allUsers = [];
-        snapshot.forEach(doc => {
-          if (doc.id !== currentUser.uid) allUsers.push(doc.data());
+    function loadAllContacts() {
+      onSnapshot(collection(db, "clinic_doctors"), (snap) => {
+        clinicDoctors = [];
+        snap.forEach(dSnap => {
+          const d = dSnap.data();
+          clinicDoctors.push({
+            id: dSnap.id, name: d.name, fullLabel: `${d.name} (${d.specialty})`,
+            specialty: d.specialty, room: d.room || 'Klinika', role: 'doctor',
+            photo: `https://ui-avatars.com/api/?name=${encodeURIComponent(d.name)}&background=0891b2&color=fff&bold=true`
+          });
         });
-
-        // Agar bemor klinika saytidan aniq shifokorni bosib kelgan bo'lsa, chatni avtomatik ochish
-        if (targetDocName && !autoOpenedDoc) {
-          autoOpenedDoc = true;
-          const cleanTarget = targetDocName.replace(/^Dr\.\s*/i, '').toLowerCase();
-          const matchedDoc = allUsers.find(u => 
-            u.name.toLowerCase().includes(cleanTarget) || cleanTarget.includes(u.name.toLowerCase())
-          );
-
-          if (matchedDoc) {
-            const chatId = [currentUser.uid, matchedDoc.uid].sort().join('_');
-            openChat(chatId, matchedDoc.name, matchedDoc.photo, `${targetDocSpec || 'Shifokor'} • ${matchedDoc.email}`);
-            messageInput.value = `Assalomu alaykum, ${targetDocName}! `;
-            messageInput.focus();
-          } else {
-            // Agar shifokor hali xmegmed'ga kirmagan bo'lsa, shifokor nomi bilan maxsus konsultatsiya xonasi ochish
-            const virtualRoomId = 'consult_' + cleanTarget.replace(/[^a-z0-9]/g, '_');
-            const docAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(targetDocName)}&background=4f46e5&color=fff&bold=true`;
-            openChat(virtualRoomId, targetDocName, docAvatar, `${targetDocSpec || 'Shifokor'} • Onlayn konsultatsiya`);
-            messageInput.value = `Assalomu alaykum, ${targetDocName}! `;
-            messageInput.focus();
-          }
-        }
-
+        applyFilters();
+        checkAutoOpenDoctorChat();
+      });
+      onSnapshot(collection(db, "users"), (snap) => {
+        allUsers = [];
+        snap.forEach(dSnap => { if (dSnap.id !== currentUser.uid) allUsers.push(dSnap.data()); });
         applyFilters();
       });
+    }
+
+    function checkAutoOpenDoctorChat() {
+      if (!targetDoctorParam || autoOpened || !currentUser) return;
+      autoOpened = true;
+      const found = clinicDoctors.find(d => targetDoctorParam.toLowerCase().includes(d.name.toLowerCase()) || d.fullLabel.toLowerCase() === targetDoctorParam.toLowerCase());
+      const docTitle = found ? found.fullLabel : targetDoctorParam;
+      const docAvatar = found ? found.photo : `https://ui-avatars.com/api/?name=${encodeURIComponent(targetDoctorParam)}&background=0891b2&color=fff`;
+      const slug = docTitle.toLowerCase().replace(/[^a-z0-9]/g, '_');
+      window.openChat(`clinic_${slug}_${currentUser.uid}`, docTitle, docAvatar, 'YuMD Med • Shifokor chati');
+      const note = (targetDateParam && targetTimeParam) ? ` (${targetDateParam} soat ${targetTimeParam} dagi navbatim bo‘yicha)` : '';
+      messageInput.value = `Assalomu alaykum, ${found ? found.name : targetDoctorParam}! Men ${targetPatientParam || currentUser.displayName}${note} savolim bor edi: `;
+      messageInput.focus();
     }
 
     window.setFilter = (filter) => {
       currentFilter = filter;
       ['all', 'doctor', 'pharmacy'].forEach(t => {
-        const el = document.getElementById(`tab-${t}`);
-        el.className = t === filter
-          ? "flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium transition"
-          : "flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition";
+        document.getElementById(`tab-${t}`).className = t === filter
+          ? "flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium"
+          : "flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300";
       });
       applyFilters();
     };
+    searchInput.addEventListener('input', applyFilters);
 
     function applyFilters() {
       const term = searchInput.value.toLowerCase();
-      const filtered = allUsers.filter(u => {
-        const matchRole = currentFilter === 'all' || u.role === currentFilter;
-        const matchText = u.name.toLowerCase().includes(term) || u.email.toLowerCase().includes(term);
-        return matchRole && matchText;
-      });
-      renderUsers(filtered);
-    }
-
-    searchInput.addEventListener('input', applyFilters);
-
-    const roleBadges = {
-      doctor: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-medium">Shifokor</span>',
-      pharmacy: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-medium">Dorixona</span>',
-      patient: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">Bemor</span>'
-    };
-
-    function renderUsers(users) {
+      const cDocs = clinicDoctors.filter(d => (currentFilter === 'all' || currentFilter === 'doctor') && (d.name.toLowerCase().includes(term) || d.specialty.toLowerCase().includes(term)));
+      const users = allUsers.filter(u => (currentFilter === 'all' || u.role === currentFilter) && (u.name.toLowerCase().includes(term) || u.email.toLowerCase().includes(term)));
       const globalAvatar = 'https://ui-avatars.com/api/?name=XM&background=059669&color=fff&bold=true';
-      userList.innerHTML = `
-        <div onclick="openChat('global_chat', 'Umumiy Tibbiy Kanal', '${globalAvatar}', 'Barcha shifokorlar, dorixonalar va bemorlar')" 
-          class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 transition ${activeChatId === 'global_chat' ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center font-bold text-white shrink-0">+</div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between">
-              <p class="font-semibold text-sm truncate">Umumiy Tibbiy Kanal</p>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Live</span>
-            </div>
-            <p class="text-xs text-slate-400 truncate">Tezkor savol-javob va maslahat</p>
-          </div>
-        </div>
-        <div class="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kontaktlar (${users.length})</div>
-      `;
-
+      let html = `<div onclick="openChat('global_chat','Umumiy Tibbiy Kanal','${globalAvatar}','Barcha shifokorlar va bemorlar')" class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 ${activeChatId === 'global_chat' ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center font-bold text-white">+</div>
+        <div class="min-w-0 flex-1"><p class="font-semibold text-sm truncate">Umumiy Tibbiy Kanal</p><p class="text-xs text-slate-400">Live savol-javob</p></div></div>`;
+      if (cDocs.length) {
+        html += `<div class="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-400">YuMD Med Shifokorlari (${cDocs.length})</div>`;
+        cDocs.forEach(d => {
+          const slug = d.fullLabel.toLowerCase().replace(/[^a-z0-9]/g, '_');
+          const cid = `clinic_${slug}_${currentUser.uid}`;
+          html += `<div onclick="openChat('${cid}','${d.fullLabel.replace(/'/g,"\\'")}','${d.photo}','${d.specialty} • ${d.room}')" class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 ${activeChatId === cid ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
+            <img src="${d.photo}" class="w-11 h-11 rounded-full object-cover"><div class="min-w-0 flex-1"><p class="font-semibold text-sm truncate">${d.name}</p><p class="text-xs text-slate-400">${d.specialty} • ${d.room}</p></div></div>`;
+        });
+      }
+      html += `<div class="px-3 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Foydalanuvchilar (${users.length})</div>`;
       users.forEach(u => {
-        const chatId = [currentUser.uid, u.uid].sort().join('_');
-        const isActive = activeChatId === chatId;
-        const badge = roleBadges[u.role || 'patient'];
-        userList.innerHTML += `
-          <div onclick="openChat('${chatId}', '${u.name.replace(/'/g, "\'")}', '${u.photo}', '${u.email}')" 
-            class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 transition ${isActive ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
-            <div class="relative shrink-0">
-              <img src="${u.photo}" class="w-11 h-11 rounded-full object-cover" alt="">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900 absolute bottom-0 right-0"></span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <p class="font-semibold text-sm truncate">${u.name}</p>
-                ${badge}
-              </div>
-              <p class="text-xs text-slate-400 truncate">${u.email}</p>
-            </div>
-          </div>
-        `;
+        const cid = [currentUser.uid, u.uid].sort().join('_');
+        html += `<div onclick="openChat('${cid}','${u.name.replace(/'/g,"\\'")}','${u.photo}','${u.email}')" class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 ${activeChatId === cid ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
+          <img src="${u.photo}" class="w-11 h-11 rounded-full object-cover"><div class="min-w-0 flex-1"><p class="font-semibold text-sm truncate">${u.name}</p><p class="text-xs text-slate-400 truncate">${u.email}</p></div></div>`;
       });
+      userList.innerHTML = html;
     }
 
     window.openChat = (chatId, name, avatar, sub) => {
@@ -408,68 +299,46 @@
       document.getElementById('activeChatName').textContent = name;
       document.getElementById('activeChatAvatar').src = avatar;
       document.getElementById('activeChatSub').textContent = sub;
-
-      if (window.innerWidth < 768) {
-        sidebar.classList.add('hidden');
-        chatWindow.classList.remove('hidden');
-        chatWindow.classList.add('flex');
-      }
-
+      if (window.innerWidth < 768) { sidebar.classList.add('hidden'); chatWindow.classList.remove('hidden'); chatWindow.classList.add('flex'); }
       emptyState.classList.add('hidden');
       messagesContainer.classList.remove('hidden');
       messageForm.classList.remove('hidden');
-
+      quickReplies.classList.remove('hidden');
       updateRoleUI();
       applyFilters();
       listenMessages(chatId);
     };
 
+    window.sendQuick = async (text) => {
+      if (!activeChatId || !currentUser) return;
+      await addDoc(collection(db, "chats", activeChatId, "messages"), {
+        type: 'text', text, senderId: currentUser.uid, senderName: currentUser.displayName, createdAt: serverTimestamp()
+      });
+    };
+
     function listenMessages(chatId) {
       if (unsubscribeMessages) unsubscribeMessages();
       const q = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
-      
-      unsubscribeMessages = onSnapshot(q, (snapshot) => {
+      unsubscribeMessages = onSnapshot(q, (snap) => {
         messagesContainer.innerHTML = '';
-        snapshot.forEach(doc => {
-          const msg = doc.data();
+        snap.forEach(dSnap => {
+          const msg = dSnap.data();
           const isMe = msg.senderId === currentUser.uid;
-          const time = msg.createdAt ? new Date(msg.createdAt.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '...';
-          
+          const time = msg.createdAt ? new Date(msg.createdAt.toDate()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '...';
           if (msg.type === 'rx') {
-            messagesContainer.innerHTML += `
-              <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                <div class="max-w-[85%] md:max-w-[70%] bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-4 shadow-lg">
-                  <div class="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-800">
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">📋 Elektron Retsept (E-Rx)</span>
-                    <span class="text-[11px] text-slate-400">Dr. ${escapeHtml(msg.senderName)}</span>
-                  </div>
-                  <p class="text-sm text-slate-100 whitespace-pre-line font-medium mb-2">${escapeHtml(msg.drugs)}</p>
-                  ${msg.note ? `<p class="text-xs text-slate-400 bg-slate-800/70 p-2 rounded-lg mb-3">Izoh: ${escapeHtml(msg.note)}</p>` : ''}
-                  <button onclick="setFilter('pharmacy'); document.getElementById('backBtn').click();" 
-                    class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
-                    💊 Dorixonalardan topish va buyurtma berish
-                  </button>
-                  <span class="block text-[10px] text-slate-500 text-right mt-2">${time}</span>
-                </div>
-              </div>
-            `;
+            messagesContainer.innerHTML += `<div class="flex flex-col ${isMe?'items-end':'items-start'}"><div class="max-w-[85%] md:max-w-[70%] bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-4 shadow-lg">
+              <div class="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-800"><span class="text-xs font-bold text-emerald-400">📋 Elektron Retsept</span><span class="text-[11px] text-slate-400">${escapeHtml(msg.senderName)}</span></div>
+              <p class="text-sm text-slate-100 whitespace-pre-line mb-2">${escapeHtml(msg.drugs)}</p>
+              ${msg.note ? `<p class="text-xs text-slate-400 bg-slate-800/70 p-2 rounded-lg mb-2">${escapeHtml(msg.note)}</p>` : ''}
+              <button onclick="setFilter('pharmacy'); if(window.innerWidth<768) document.getElementById('backBtn').click();" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">💊 Dorixonalardan topish</button>
+              <span class="block text-[10px] text-slate-500 text-right mt-1.5">${time}</span></div></div>`;
           } else {
-            messagesContainer.innerHTML += `
-              <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                ${!isMe && (activeChatId === 'global_chat' || activeChatId.startsWith('consult_')) ? `<span class="text-[11px] text-slate-400 ml-2 mb-1">${msg.senderName}</span>` : ''}
-                <div class="max-w-[80%] md:max-w-[65%] px-4 py-2.5 rounded-2xl text-sm shadow ${
-                  isMe 
-                    ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white rounded-br-sm' 
-                    : 'bg-slate-800/90 text-slate-100 border border-slate-700/50 rounded-bl-sm'
-                }">
-                  <p class="break-words leading-relaxed">${escapeHtml(msg.text)}</p>
-                  <div class="flex items-center justify-end gap-1 mt-1">
-                    <span class="text-[10px] ${isMe ? 'text-indigo-100' : 'text-slate-400'}">${time}</span>
-                    ${isMe ? `<span class="text-[10px] text-emerald-300">✓✓</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            `;
+            messagesContainer.innerHTML += `<div class="flex flex-col ${isMe?'items-end':'items-start'}">
+              ${!isMe && activeChatId === 'global_chat' ? `<span class="text-[11px] text-slate-400 ml-2 mb-1">${msg.senderName}</span>` : ''}
+              <div class="max-w-[80%] md:max-w-[65%] px-4 py-2.5 rounded-2xl text-sm shadow ${isMe ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white rounded-br-sm' : 'bg-slate-800/90 text-slate-100 border border-slate-700/50 rounded-bl-sm'}">
+                <p class="break-words">${escapeHtml(msg.text)}</p>
+                <span class="block text-[10px] text-right mt-1 ${isMe?'text-indigo-100':'text-slate-400'}">${time}</span>
+              </div></div>`;
           }
         });
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -480,45 +349,28 @@
       e.preventDefault();
       const text = messageInput.value.trim();
       if (!text || !activeChatId) return;
-
       messageInput.value = '';
       await addDoc(collection(db, "chats", activeChatId, "messages"), {
-        type: 'text',
-        text: text,
-        senderId: currentUser.uid,
-        senderName: currentUser.displayName,
-        createdAt: serverTimestamp()
+        type: 'text', text, senderId: currentUser.uid, senderName: currentUser.displayName, createdAt: serverTimestamp()
       });
     });
 
     const rxModal = document.getElementById('rxModal');
     openRxModalBtn.onclick = () => rxModal.classList.remove('hidden');
     document.getElementById('closeRxModalBtn').onclick = () => rxModal.classList.add('hidden');
-
     document.getElementById('sendRxBtn').onclick = async () => {
       const drugs = document.getElementById('rxDrugsInput').value.trim();
       const note = document.getElementById('rxNoteInput').value.trim();
       if (!drugs || !activeChatId) return;
-
       await addDoc(collection(db, "chats", activeChatId, "messages"), {
-        type: 'rx',
-        drugs: drugs,
-        note: note,
-        senderId: currentUser.uid,
-        senderName: currentUser.displayName,
-        createdAt: serverTimestamp()
+        type: 'rx', drugs, note, senderId: currentUser.uid, senderName: currentUser.displayName, createdAt: serverTimestamp()
       });
-
       document.getElementById('rxDrugsInput').value = '';
       document.getElementById('rxNoteInput').value = '';
       rxModal.classList.add('hidden');
     };
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
+    function escapeHtml(text) { const d = document.createElement('div'); d.textContent = text; return d.innerHTML; }
   </script>
 </body>
 </html>
