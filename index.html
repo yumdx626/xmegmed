@@ -27,7 +27,7 @@
         <span>YuMD HealthTech Ecosystem</span>
       </div>
       <h1 class="text-3xl font-bold tracking-tight mb-2">xmegmed</h1>
-      <p class="text-slate-400 text-sm mb-7">Klinika, shifokorlar, dorixonalar va bemorlarni bog‘lovchi real-time tibbiy messenjer.</p>
+      <p id="loginSubtitle" class="text-slate-400 text-sm mb-7">Klinika, shifokorlar, dorixonalar va bemorlarni bog‘lovchi real-time tibbiy messenjer.</p>
       
       <button id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-semibold py-3.5 px-6 rounded-2xl transition shadow-lg cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -49,7 +49,6 @@
     <!-- CHAP PANEL -->
     <aside id="sidebar" class="w-full md:w-80 lg:w-96 flex flex-col border-r border-slate-800/80 bg-slate-900/60 backdrop-blur-md">
       
-      <!-- Brend Header -->
       <div class="px-4 pt-4 pb-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center shadow-md">
@@ -120,7 +119,6 @@
     <!-- O'NG PANEL (SUHBAT OYNASI) -->
     <main id="chatWindow" class="hidden md:flex flex-1 flex-col bg-slate-950 relative">
       
-      <!-- Chat Sarlavhasi -->
       <header class="h-16 px-4 border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button id="backBtn" class="md:hidden p-2 -ml-2 text-slate-300 hover:bg-slate-800 rounded-xl">
@@ -135,13 +133,11 @@
           </div>
         </div>
 
-        <!-- Shifokor uchun Elektron Retsept yozish tugmasi -->
         <button id="openRxModalBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition cursor-pointer">
           <span>+ E-Retsept</span>
         </button>
       </header>
 
-      <!-- Bo'sh holat -->
       <div id="emptyState" class="flex-1 flex flex-col items-center justify-center text-slate-500 p-6 text-center">
         <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-4">
           <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -152,14 +148,12 @@
         <p class="text-sm text-slate-400 max-w-xs">Chap tomondan shifokor, dorixona yoki bemorni tanlab real-vaqt rejimida muloqotni boshlang.</p>
       </div>
 
-      <!-- Xabarlar maydoni -->
       <div id="messagesContainer" class="hidden flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar"></div>
 
-      <!-- Xabar yozish formasi -->
       <form id="messageForm" class="hidden p-3 border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md flex items-center gap-2">
-        <input id="messageInput" type="text" autocomplete="off" placeholder="Xabar yozing..." 
+        <input id="messageInput" type="text" autocomplete="off" placeholder="Xabar yoki savolingizni yozing..." 
           class="flex-1 bg-slate-800 text-sm text-slate-100 placeholder-slate-400 px-4 py-3 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-indigo-500 transition">
-        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-emerald-500 hover:opacity-95 active:scale-95 text-white p-3 rounded-2xl transition shadow-lg cursor-pointer">
+        <button type="submit" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-95 text-white p-3 rounded-2xl transition shadow-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
           </svg>
@@ -168,30 +162,31 @@
     </main>
   </div>
 
-  <!-- ELEKTRON RETSEPT (E-RX) MODALI -->
+  <!-- ELEKTRON RETSEPT MODALI -->
   <div id="rxModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-lg text-emerald-400">Elektron Retsept (E-Rx)</h3>
         <button id="closeRxModalBtn" class="text-slate-400 hover:text-white">✕</button>
       </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">Dori vositalari ro‘yxati</label>
-        <textarea id="rxDrugsInput" rows="3" placeholder="Masalan: 1. Amoksiklav 625mg — 1 tab x 2 mahal (5 kun)" 
-          class="w-full bg-slate-800 text-sm text-slate-100 p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500"></textarea>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Dori vositalari ro‘yxati</label>
+          <textarea id="rxDrugsInput" rows="3" placeholder="Masalan: 1. Amoksiklav 625mg — 1 tab. 2 mahal" 
+            class="w-full bg-slate-800 text-sm text-slate-100 p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Shifokor tavsiyasi</label>
+          <input id="rxNoteInput" type="text" placeholder="Ovqatdan keyin ichilsin, 7 kun davomida" 
+            class="w-full bg-slate-800 text-sm text-slate-100 px-3 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+        </div>
+        <button id="sendRxBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition cursor-pointer">
+          Bemorga retseptni yuborish
+        </button>
       </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">Shifokor tavsiyasi</label>
-        <input id="rxNoteInput" type="text" placeholder="Ovqatdan keyin ichilsin..." 
-          class="w-full bg-slate-800 text-sm text-slate-100 p-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
-      </div>
-      <button id="sendRxBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition cursor-pointer">
-        Bemorga retseptni yuborish
-      </button>
     </div>
   </div>
 
-  <!-- FIREBASE REAL-TIME LOGIKA -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -211,6 +206,17 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+
+    // URL dan shifokor nomini o'qish (?doc=Dr.%20Aziz%20Karimov&spec=Terapevt)
+    const urlParams = new URLSearchParams(window.location.search);
+    let targetDocName = urlParams.get('doc');
+    let targetDocSpec = urlParams.get('spec');
+    let autoOpenedDoc = false;
+
+    if (targetDocName) {
+      document.getElementById('loginSubtitle').innerHTML = 
+        `<span class="text-emerald-400 font-semibold">${targetDocName}</span> ${targetDocSpec ? `(${targetDocSpec})` : ''} bilan bog‘lanish uchun Google orqali kiring.`;
+    }
 
     let currentUser = null;
     let currentRole = 'patient';
@@ -300,6 +306,30 @@
         snapshot.forEach(doc => {
           if (doc.id !== currentUser.uid) allUsers.push(doc.data());
         });
+
+        // Agar bemor klinika saytidan aniq shifokorni bosib kelgan bo'lsa, chatni avtomatik ochish
+        if (targetDocName && !autoOpenedDoc) {
+          autoOpenedDoc = true;
+          const cleanTarget = targetDocName.replace(/^Dr\.\s*/i, '').toLowerCase();
+          const matchedDoc = allUsers.find(u => 
+            u.name.toLowerCase().includes(cleanTarget) || cleanTarget.includes(u.name.toLowerCase())
+          );
+
+          if (matchedDoc) {
+            const chatId = [currentUser.uid, matchedDoc.uid].sort().join('_');
+            openChat(chatId, matchedDoc.name, matchedDoc.photo, `${targetDocSpec || 'Shifokor'} • ${matchedDoc.email}`);
+            messageInput.value = `Assalomu alaykum, ${targetDocName}! `;
+            messageInput.focus();
+          } else {
+            // Agar shifokor hali xmegmed'ga kirmagan bo'lsa, shifokor nomi bilan maxsus konsultatsiya xonasi ochish
+            const virtualRoomId = 'consult_' + cleanTarget.replace(/[^a-z0-9]/g, '_');
+            const docAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(targetDocName)}&background=4f46e5&color=fff&bold=true`;
+            openChat(virtualRoomId, targetDocName, docAvatar, `${targetDocSpec || 'Shifokor'} • Onlayn konsultatsiya`);
+            messageInput.value = `Assalomu alaykum, ${targetDocName}! `;
+            messageInput.focus();
+          }
+        }
+
         applyFilters();
       });
     }
@@ -308,11 +338,9 @@
       currentFilter = filter;
       ['all', 'doctor', 'pharmacy'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
-        if (t === filter) {
-          el.className = "flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium transition";
-        } else {
-          el.className = "flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition";
-        }
+        el.className = t === filter
+          ? "flex-1 py-1.5 rounded-xl bg-indigo-600 text-white font-medium transition"
+          : "flex-1 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 hover:bg-slate-800 transition";
       });
       applyFilters();
     };
@@ -330,19 +358,17 @@
     searchInput.addEventListener('input', applyFilters);
 
     const roleBadges = {
-      doctor: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Shifokor</span>',
-      pharmacy: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Dorixona</span>',
+      doctor: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-medium">Shifokor</span>',
+      pharmacy: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-medium">Dorixona</span>',
       patient: '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">Bemor</span>'
     };
 
     function renderUsers(users) {
-      const globalAvatar = 'https://ui-avatars.com/api/?name=Med&background=059669&color=fff&bold=true';
+      const globalAvatar = 'https://ui-avatars.com/api/?name=XM&background=059669&color=fff&bold=true';
       userList.innerHTML = `
-        <div onclick="openChat('global_chat', 'Umumiy Tibbiy Kanal', '${globalAvatar}', 'xmegmed hamjamiyati • Real-time')" 
+        <div onclick="openChat('global_chat', 'Umumiy Tibbiy Kanal', '${globalAvatar}', 'Barcha shifokorlar, dorixonalar va bemorlar')" 
           class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 transition ${activeChatId === 'global_chat' ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-600 to-cyan-500 flex items-center justify-center font-bold text-white shrink-0">
-            +
-          </div>
+          <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center font-bold text-white shrink-0">+</div>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between">
               <p class="font-semibold text-sm truncate">Umumiy Tibbiy Kanal</p>
@@ -359,7 +385,7 @@
         const isActive = activeChatId === chatId;
         const badge = roleBadges[u.role || 'patient'];
         userList.innerHTML += `
-          <div onclick="openChat('${chatId}', '${u.name.replace(/'/g, "\\'")}', '${u.photo}', '${u.email}')" 
+          <div onclick="openChat('${chatId}', '${u.name.replace(/'/g, "\'")}', '${u.photo}', '${u.email}')" 
             class="flex items-center gap-3 p-3 rounded-2xl cursor-pointer hover:bg-slate-800/80 transition ${isActive ? 'bg-indigo-600/20 border border-indigo-500/30' : ''}">
             <div class="relative shrink-0">
               <img src="${u.photo}" class="w-11 h-11 rounded-full object-cover" alt="">
@@ -412,15 +438,15 @@
           if (msg.type === 'rx') {
             messagesContainer.innerHTML += `
               <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                <div class="max-w-[85%] md:max-w-[70%] p-4 rounded-2xl bg-slate-900 border-2 border-emerald-500/50 shadow-lg">
+                <div class="max-w-[85%] md:max-w-[70%] bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-4 shadow-lg">
                   <div class="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-800">
-                    <span class="text-xs font-bold text-emerald-400">📋 Elektron Retsept (E-Rx)</span>
-                    <span class="text-[10px] text-slate-400">Dr. ${escapeHtml(msg.senderName)}</span>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">📋 Elektron Retsept (E-Rx)</span>
+                    <span class="text-[11px] text-slate-400">Dr. ${escapeHtml(msg.senderName)}</span>
                   </div>
                   <p class="text-sm text-slate-100 whitespace-pre-line font-medium mb-2">${escapeHtml(msg.drugs)}</p>
                   ${msg.note ? `<p class="text-xs text-slate-400 bg-slate-800/70 p-2 rounded-lg mb-3">Izoh: ${escapeHtml(msg.note)}</p>` : ''}
-                  <button onclick="setFilter('pharmacy'); if(window.innerWidth<768){document.getElementById('backBtn').click();}" 
-                    class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition cursor-pointer">
+                  <button onclick="setFilter('pharmacy'); document.getElementById('backBtn').click();" 
+                    class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
                     💊 Dorixonalardan topish va buyurtma berish
                   </button>
                   <span class="block text-[10px] text-slate-500 text-right mt-2">${time}</span>
@@ -430,15 +456,15 @@
           } else {
             messagesContainer.innerHTML += `
               <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-                ${!isMe && activeChatId === 'global_chat' ? `<span class="text-[11px] text-slate-400 ml-2 mb-1">${msg.senderName}</span>` : ''}
+                ${!isMe && (activeChatId === 'global_chat' || activeChatId.startsWith('consult_')) ? `<span class="text-[11px] text-slate-400 ml-2 mb-1">${msg.senderName}</span>` : ''}
                 <div class="max-w-[80%] md:max-w-[65%] px-4 py-2.5 rounded-2xl text-sm shadow ${
                   isMe 
-                    ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white rounded-br-sm' 
+                    ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white rounded-br-sm' 
                     : 'bg-slate-800/90 text-slate-100 border border-slate-700/50 rounded-bl-sm'
                 }">
                   <p class="break-words leading-relaxed">${escapeHtml(msg.text)}</p>
                   <div class="flex items-center justify-end gap-1 mt-1">
-                    <span class="text-[10px] ${isMe ? 'text-indigo-200' : 'text-slate-400'}">${time}</span>
+                    <span class="text-[10px] ${isMe ? 'text-indigo-100' : 'text-slate-400'}">${time}</span>
                     ${isMe ? `<span class="text-[10px] text-emerald-300">✓✓</span>` : ''}
                   </div>
                 </div>
